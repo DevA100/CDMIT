@@ -3,14 +3,13 @@ import { ArrowRight } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { Container } from "@/components/layout/container";
 import { DivisionScope } from "@/components/layout/division-scope";
-import { EditableText } from "@/components/patterns/placeholder-notice";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { registrationLine, site } from "@/data/site";
+import { contact, registrationLine, site } from "@/data/site";
 import { contrastRatio } from "@/lib/contrast";
-import { placeholder } from "@/types/editable";
 
+/** Internal design reference. Not indexed and not listed in the sitemap. */
 export const metadata: Metadata = { title: "Design system", robots: { index: false, follow: false } };
 
 const index = [
@@ -70,7 +69,7 @@ function Block({ id, n, title, children }: { id: string; n: string; title: strin
   return (
     <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-8 border-t border-ink py-12 first:border-t-0">
       <div className="mb-10 flex items-baseline gap-4">
-        <span className="text-eyebrow text-ink-muted tabular-nums">{n}</span>
+        <span className="text-eyebrow tabular-nums text-ink-muted">{n}</span>
         <h2 id={`${id}-h`} className="text-h2">{title}</h2>
       </div>
       {children}
@@ -118,7 +117,7 @@ export default function StyleGuidePage() {
           <Logo priority className="w-44" />
           <div className="text-right">
             <p className="text-eyebrow">Design system</p>
-            <p className="mt-2 text-sm text-ink-muted">Version 0.1 · Phase 1 review</p>
+            <p className="mt-2 text-sm text-ink-muted">Internal reference</p>
           </div>
         </header>
 
@@ -230,7 +229,7 @@ export default function StyleGuidePage() {
 
             <Block id="themes" n="05" title="Division themes">
               <div className="grid gap-6 xl:grid-cols-2">
-                <ThemeSpec division="professional" label="Professional Skills" rows={[["Primary action", "Navy"], ["Accent use", "Rules, markers"], ["Corner radius", "2 px"], ["Section tint", "Paper deep"]]} />
+                <ThemeSpec division="professional" label="Professional Development" rows={[["Primary action", "Navy"], ["Accent use", "Rules, markers"], ["Corner radius", "2 px"], ["Section tint", "Paper deep"]]} />
                 <ThemeSpec division="young-learners" label="Young Learners" rows={[["Primary action", "Gold"], ["Accent use", "Buttons, tints, badges"], ["Corner radius", "10 px · 16 px cards"], ["Section tint", "Gold 50"]]} />
               </div>
             </Block>
@@ -245,10 +244,10 @@ export default function StyleGuidePage() {
                   </dl>
                 </div>
                 <div className="bg-paper p-6">
-                  <p className="text-eyebrow mb-4 text-ink-muted">Placeholder field</p>
+                  <p className="text-eyebrow mb-4 text-ink-muted">Contact</p>
                   <dl className="space-y-3 text-sm">
-                    <div><dt className="text-ink-muted">Contact email</dt><dd className="mt-1"><EditableText field={site.contact.email} /></dd></div>
-                    <div><dt className="text-ink-muted">Tuition</dt><dd className="mt-1"><EditableText field={placeholder<string>("Fee")} /></dd></div>
+                    <div><dt className="text-ink-muted">Email</dt><dd className="font-medium">{contact.email}</dd></div>
+                    <div><dt className="text-ink-muted">WhatsApp / phone</dt><dd className="font-medium">{contact.phoneDisplay}</dd></div>
                   </dl>
                 </div>
                 <div className="bg-paper p-6">
