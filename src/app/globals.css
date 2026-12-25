@@ -1,0 +1,196 @@
+@import "tailwindcss";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/dm-sans";
+
+/* ------------------------------------------------------------------
+   CDMIT design system — static tokens
+   Brand values sampled from the supplied logo: navy #071D5C, gold #F0AF17.
+   ------------------------------------------------------------------ */
+@theme {
+  --font-heading: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Navy — primary brand colour */
+  --color-navy-950: #030c2e;
+  --color-navy-900: #071d5c;
+  --color-navy-800: #112e82;
+  --color-navy-100: #dde3f3;
+  --color-navy-50: #eef1f9;
+
+  /* Gold — primary brand accent. Fill colour; never body text on paper. */
+  --color-gold-700: #7a5600;
+  --color-gold-500: #f0af17;
+  --color-gold-400: #f4c24a;
+  --color-gold-100: #fbe9b5;
+  --color-gold-50: #fff7e0;
+
+  /* Neutrals */
+  --color-paper: #f7f8f5;
+  --color-paper-deep: #eceee7;
+  --color-line: #d6d9d0;
+  --color-ink: #0a1233;
+  --color-ink-muted: #474f69;
+}
+
+/* Tokens that change with the division or surface */
+@theme inline {
+  --color-cta: var(--cta-bg);
+  --color-cta-hover: var(--cta-hover);
+  --color-cta-foreground: var(--cta-fg);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-fg);
+  --color-tint: var(--tint);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
+  --color-ring: var(--ring);
+  --radius-control: var(--r-control);
+  --radius-card: var(--r-card);
+}
+
+/* ------------------------------------------------------------------
+   Division themes (set with <DivisionScope division="…">)
+   ------------------------------------------------------------------ */
+:root,
+[data-division="institution"] {
+  --cta-bg: var(--color-navy-900);
+  --cta-fg: var(--color-paper);
+  --cta-hover: var(--color-navy-800);
+  --accent: var(--color-gold-500);
+  --accent-fg: var(--color-navy-900);
+  --tint: var(--color-paper-deep);
+  --link: #3457d5; /* secondary interactive blue */
+  --link-hover: #2742ad;
+  --ring: #3457d5;
+  --r-control: 4px;
+  --r-card: 4px;
+}
+
+/* Professional: restrained. Navy leads, gold appears as rules and markers. */
+[data-division="professional"] {
+  --r-control: 2px;
+  --r-card: 2px;
+}
+
+/* Young Learners: gold used expressively, warmer tint, softer shapes. */
+[data-division="young-learners"] {
+  --cta-bg: var(--color-gold-500);
+  --cta-fg: var(--color-navy-900);
+  --cta-hover: var(--color-gold-400);
+  --tint: var(--color-gold-50);
+  --r-control: 10px;
+  --r-card: 16px;
+}
+
+/* Dark navy surface: flips CTA to gold, focus ring and links to gold tones */
+.surface-navy {
+  background: var(--color-navy-900);
+  color: var(--color-paper);
+  --cta-bg: var(--color-gold-500);
+  --cta-fg: var(--color-navy-900);
+  --cta-hover: var(--color-gold-400);
+  --link: var(--color-gold-400);
+  --link-hover: var(--color-gold-100);
+  --ring: var(--color-gold-500);
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Type scale
+   ------------------------------------------------------------------ */
+@utility text-display {
+  font-family: var(--font-heading);
+  font-size: clamp(2.75rem, 1.6rem + 5.2vw, 5.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+@utility text-h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+@utility text-h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+@utility text-h3 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+@utility text-lead {
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  line-height: 1.6;
+}
+@utility text-eyebrow {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* ------------------------------------------------------------------
+   Young Learners motion and extras (used only inside that division)
+   ------------------------------------------------------------------ */
+[data-division="young-learners"] {
+  --yl-teal: #14b8a6;
+  --yl-coral: #f4694c;
+}
+@keyframes yl-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)); }
+  50% { transform: translate3d(0, -14px, 0) rotate(calc(var(--r, 0deg) + 8deg)); }
+}
+@keyframes yl-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes yl-jump { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-56px); } }
+@keyframes yl-spin { to { transform: rotate(360deg); } }
+@keyframes yl-grow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+@keyframes yl-pop {
+  0% { opacity: 0; transform: translateY(0) scale(0.5); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-36px) scale(1.2); }
+}
+.yl-float { animation: yl-float var(--d, 7s) ease-in-out infinite; }
+.yl-bob { animation: yl-bob 3s ease-in-out infinite; }
+.yl-jump { animation: yl-jump 0.7s cubic-bezier(0.3, 0.7, 0.4, 1); }
+.yl-spin { animation: yl-spin 0.8s ease-in-out; }
+.yl-grow { animation: yl-grow 0.7s ease-in-out; }
+.yl-pop { animation: yl-pop 0.9s ease-out forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .yl-float, .yl-bob, .yl-jump, .yl-spin, .yl-grow, .yl-pop { animation: none; }
+}
