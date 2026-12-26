@@ -30,6 +30,10 @@ const benefits = [
   { icon: Lightbulb, title: "Business and Entrepreneurship Guidance", text: "Exposure to business thinking, identifying opportunities, developing ideas and understanding how technology can be used to create value." },
 ];
 
+/** Mobile-only styling for the story cards: a bordered card with a gold node on the quest path. */
+const questCard =
+  "quest-card max-lg:relative max-lg:block max-lg:border max-lg:border-navy-900 max-lg:bg-white max-lg:p-4 max-lg:shadow-[4px_4px_0_0_#f0af17] max-lg:before:absolute max-lg:before:-left-[2.1rem] max-lg:before:top-5 max-lg:before:size-3 max-lg:before:rounded-full max-lg:before:border-2 max-lg:before:border-navy-900 max-lg:before:bg-gold-500";
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
@@ -49,29 +53,35 @@ export default function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <section className="relative overflow-hidden pb-16 pt-10 md:pb-24 md:pt-16">
+      <section className="relative overflow-hidden pb-16 pt-6 md:pb-24 md:pt-16">
         <CircuitBackdrop />
         <Container className="relative">
           <HeroPhaseProvider>
-            <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
-              <div className="lg:col-span-6">
+            <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+              <div className="order-2 lg:order-1 lg:col-span-6">
                 <HeroTitle />
-                <div className="mt-8 max-w-xl space-y-5 text-lead text-ink-muted">
+                {/* Desktop: two plain paragraphs. Mobile: a quest path of story cards, same words. */}
+                <div className="mt-8 max-w-xl space-y-5 text-lead text-ink-muted max-lg:ml-3 max-lg:space-y-5 max-lg:border-l-2 max-lg:border-navy-900/20 max-lg:pl-6 max-lg:text-base max-lg:text-ink">
                   <p>
-                    At CDMIT, we go beyond teaching digital skills. We equip people with the knowledge, practical experience and
-                    guidance to build meaningful careers, launch businesses, become technology professionals and create solutions
-                    that make a difference.
+                    <span className={`${questCard} max-lg:text-lg max-lg:font-medium`}>
+                      At CDMIT, we go beyond teaching digital skills.
+                    </span>{" "}
+                    <span className={`${questCard} max-lg:mt-5`}>
+                      We equip people with the knowledge, practical experience and guidance to build meaningful careers,
+                      launch businesses, become technology professionals and create solutions that make a difference.
+                    </span>
                   </p>
-                  <p>
-                    Whether you’re taking your first steps into technology, advancing your career or exploring entrepreneurship,
-                    we’re here to help you turn your ambition into capability and opportunity.
+                  <p className={questCard}>
+                    Whether you’re taking your first steps into technology, advancing your career or exploring
+                    entrepreneurship, we’re here to help you turn your ambition into capability and opportunity.
                   </p>
                 </div>
-                <a href="#pathways" className="mt-8 inline-flex items-center gap-2 font-medium text-link hover:text-link-hover">
+                <a href="#pathways"
+                  className="relative mt-8 inline-flex items-center gap-2 font-medium text-link hover:text-link-hover max-lg:ml-3 max-lg:h-12 max-lg:w-[calc(100%-0.75rem)] max-lg:justify-center max-lg:bg-navy-900 max-lg:text-paper max-lg:hover:text-paper max-lg:shadow-[4px_4px_0_0_#f0af17]">
                   Choose your pathway <ArrowDown aria-hidden className="size-4" />
                 </a>
               </div>
-              <div className="px-2 sm:px-8 lg:col-span-6 lg:px-6"><HeroStage /></div>
+              <div className="order-1 px-3 sm:px-8 lg:order-2 lg:col-span-6 lg:px-6"><HeroStage /></div>
             </div>
           </HeroPhaseProvider>
 

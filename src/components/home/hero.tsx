@@ -183,7 +183,7 @@ export function HeroStage() {
           <span aria-hidden className="flex gap-1.5"><i className="size-2.5 rounded-full bg-white/30" /><i className="size-2.5 rounded-full bg-white/30" /><i className="size-2.5 rounded-full bg-gold-500" /></span>
           <span className="text-eyebrow text-gold-400">{phases[phase]}</span>
         </div>
-        <div aria-hidden className="relative aspect-[4/3] p-4 sm:p-6">
+        <div aria-hidden className="relative aspect-[5/4] p-4 sm:aspect-[4/3] sm:p-6">
           <AnimatePresence mode="wait">
             <motion.div key={phase} className="absolute inset-4 sm:inset-6"
               initial={rm ? false : { opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }}
