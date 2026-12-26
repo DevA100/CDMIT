@@ -1,6 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, Award, Blocks, Briefcase, ChartColumn, Code, Compass, Lightbulb, Palette, ShieldCheck, Network } from "lucide-react";
+import { ArrowDown, ArrowRight, Award, Blocks, Briefcase, ChartColumn, Code, Compass, Lightbulb, Palette, ShieldCheck, Network } from "lucide-react";
 import { WhatsAppIcon } from "@/components/brand/icons";
+import { CircuitBackdrop } from "@/components/home/circuit-backdrop";
+import { HeroPhaseProvider, HeroStage, HeroTitle } from "@/components/home/hero";
 import { Container } from "@/components/layout/container";
 import { DivisionScope } from "@/components/layout/division-scope";
 import { Section } from "@/components/layout/section";
@@ -47,24 +49,33 @@ export default function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <section className="pb-16 pt-12 md:pb-24 md:pt-20">
-        <Container>
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-            <h1 className="text-display lg:col-span-7">Learn. Build. Lead.</h1>
-            <div className="space-y-5 text-lead text-ink-muted lg:col-span-5">
-              <p>
-                At CDMIT, we go beyond teaching digital skills. We equip people with the knowledge, practical experience and
-                guidance to build meaningful careers, launch businesses, become technology professionals and create solutions
-                that make a difference.
-              </p>
-              <p>
-                Whether you’re taking your first steps into technology, advancing your career or exploring entrepreneurship,
-                we’re here to help you turn your ambition into capability and opportunity.
-              </p>
+      <section className="relative overflow-hidden pb-16 pt-10 md:pb-24 md:pt-16">
+        <CircuitBackdrop />
+        <Container className="relative">
+          <HeroPhaseProvider>
+            <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+              <div className="lg:col-span-6">
+                <HeroTitle />
+                <div className="mt-8 max-w-xl space-y-5 text-lead text-ink-muted">
+                  <p>
+                    At CDMIT, we go beyond teaching digital skills. We equip people with the knowledge, practical experience and
+                    guidance to build meaningful careers, launch businesses, become technology professionals and create solutions
+                    that make a difference.
+                  </p>
+                  <p>
+                    Whether you’re taking your first steps into technology, advancing your career or exploring entrepreneurship,
+                    we’re here to help you turn your ambition into capability and opportunity.
+                  </p>
+                </div>
+                <a href="#pathways" className="mt-8 inline-flex items-center gap-2 font-medium text-link hover:text-link-hover">
+                  Choose your pathway <ArrowDown aria-hidden className="size-4" />
+                </a>
+              </div>
+              <div className="px-2 sm:px-8 lg:col-span-6 lg:px-6"><HeroStage /></div>
             </div>
-          </div>
+          </HeroPhaseProvider>
 
-          <div className="mt-14 grid gap-4 lg:grid-cols-12">
+          <div id="pathways" className="mt-16 grid scroll-mt-24 gap-4 md:mt-20 lg:grid-cols-12">
             <DivisionScope division="professional" className="lg:col-span-7">
               <div className="surface-navy flex h-full min-h-80 flex-col justify-between p-8 md:p-10">
                 <div>

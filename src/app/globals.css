@@ -194,3 +194,14 @@
 @media (prefers-reduced-motion: reduce) {
   .yl-float, .yl-bob, .yl-jump, .yl-spin, .yl-grow, .yl-pop { animation: none; }
 }
+
+/* Homepage hero motion */
+@keyframes hero-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes hero-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes circuit-pulse { to { stroke-dashoffset: -220; } }
+.hero-float { animation: hero-float var(--d, 7s) ease-in-out infinite; }
+.hero-progress { transform-origin: left; animation: hero-progress var(--dur, 5s) linear forwards; }
+.circuit-pulse { stroke-dasharray: 40 180; animation: circuit-pulse 6s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-float, .hero-progress, .circuit-pulse { animation: none; }
+}
