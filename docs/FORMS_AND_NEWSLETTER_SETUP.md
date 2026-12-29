@@ -57,6 +57,12 @@ Make's Excel module needs each spreadsheet saved in OneDrive or SharePoint, with
 
 `interests` is one text value with the chosen interests separated by commas. Ticked boxes arrive as `Yes`.
 
+**What the values look like**
+- `phone` always includes the country code, for example `+234 704 395 5397`. **Format the phone column in each Excel table as Text before data arrives**, otherwise Excel may treat the leading `+` as a formula.
+- `country` is the full English country name, for example `Nigeria`.
+- `ageGroup` is `18–24`, `25–34`, `35–44` or `45 and above` on the application form, and `Ages 7–10` or `Ages 11–15` on the children's registration form.
+- `programme` is the programme name, not a code.
+
 ## 5. Duplicate protection
 - **On the website:** the submit button is disabled while sending, a second click or Enter key is ignored, and a retry after an error reuses the same `submission_id`.
 - **In Make (recommended):** before **Add a Row**, add an Excel **Search Rows** step on `submission_id`; only continue when nothing is found. For the newsletter also search by `email` so the same person is not added twice from two devices.

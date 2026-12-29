@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useId } from "react";
+import { useEffect, useId, useRef } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { CheckField, Honeypot, TextField } from "@/components/forms/fields";
 import { Button } from "@/components/ui/button";
 import { useFormSubmission } from "@/lib/forms/use-form-submission";
+import { scrollToCenter } from "@/lib/forms/ux";
 import { cn } from "@/lib/utils";
 
 export const interests = [
@@ -38,10 +39,16 @@ function InterestPills({ uid }: { uid: string }) {
 export function NewsletterForm({ variant = "popup", onSuccess }: { variant?: "popup" | "footer"; onSuccess?: () => void }) {
   const uid = useId().replace(/:/g, "");
   const { state, pending, onSubmit } = useFormSubmission("cdmit-newsletter", { onSuccess });
+  const success = useRef<HTMLDivElement>(null);
+
+  // The footer form sits near the bottom of a long page: make sure the confirmation is on screen.
+  useEffect(() => {
+    if (state.status === "success" && variant === "footer") scrollToCenter(success.current);
+  }, [state.status, variant]);
 
   if (state.status === "success") {
     return (
-      <div role="status" className="flex gap-4 border border-navy-900 bg-white p-6">
+      <div ref={success} role="status" className="flex gap-4 border border-navy-900 bg-white p-6">
         <CheckCircle2 aria-hidden className="mt-1 size-7 shrink-0 text-navy-900" />
         <div>
           <p className="text-h3">You’re on the list!</p>

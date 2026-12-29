@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { prepare, type FormName } from "./schemas";
 import { errorMessage, newSubmissionId, submitToNetlify, successMessage } from "./submit";
 import { idleState, type FormState } from "./types";
+import { scrollToCenter } from "./ux";
 
 /**
  * Shared submit behaviour for every website form:
@@ -19,7 +20,8 @@ export function useFormSubmission(form: FormName, options: { onSuccess?: () => v
     e.preventDefault();
     if (locked.current) return; // duplicate click or Enter key while a submission is in flight or done
 
-    const fd = new FormData(e.currentTarget);
+    const formEl = e.currentTarget;
+    const fd = new FormData(formEl);
     const raw: Record<string, string> = {};
     for (const key of new Set(Array.from(fd.keys()))) raw[key] = fd.getAll(key).map(String).join(", ");
 
@@ -33,6 +35,14 @@ export function useFormSubmission(form: FormName, options: { onSuccess?: () => v
     const result = prepare(form, raw);
     if (!result.ok) {
       setState({ status: "error", errors: result.errors, message: "Please check the highlighted fields." });
+      // Take the visitor straight to the first problem instead of leaving the message off-screen.
+      const first = result.order.find((k) => result.errors[k]);
+      const target =
+        formEl.querySelector<HTMLElement>(`[data-field="${first}"]`) ?? formEl.querySelector<HTMLElement>(`[name="${first}"]`);
+      if (target) {
+        target.focus({ preventScroll: true });
+        scrollToCenter(target);
+      }
       return;
     }
 

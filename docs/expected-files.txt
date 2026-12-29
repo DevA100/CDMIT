@@ -33,8 +33,11 @@ src/components/brand/icons.tsx
 src/components/brand/logo.tsx
 src/components/brand/whatsapp-button.tsx
 src/components/catalogue/catalogue.tsx
+src/components/forms/combobox.tsx
+src/components/forms/country-phone.tsx
 src/components/forms/fields.tsx
 src/components/forms/forms.tsx
+src/components/forms/success.tsx
 src/components/home/circuit-backdrop.tsx
 src/components/home/hero.tsx
 src/components/layout/container.tsx
@@ -60,10 +63,12 @@ src/data/programmes.ts
 src/data/site.ts
 src/lib/catalogue.ts
 src/lib/contrast.ts
+src/lib/forms/countries.ts
 src/lib/forms/schemas.ts
 src/lib/forms/submit.ts
 src/lib/forms/types.ts
 src/lib/forms/use-form-submission.ts
+src/lib/forms/ux.ts
 src/lib/utils.ts
 src/types/editable.ts
 src/types/programme.ts

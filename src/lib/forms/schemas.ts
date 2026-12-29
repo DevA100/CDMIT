@@ -1,9 +1,16 @@
+import { isPossiblePhoneNumber } from "libphonenumber-js";
 import { z } from "zod";
 
 /** Netlify form names. Make.com routes each submission to its spreadsheet by this name. */
 export type FormName = "professional-application" | "general-enquiry" | "children-registration" | "cdmit-newsletter";
 
 const text = (m: string) => z.string().trim().min(1, m).max(200);
+/** International number from the phone field, for example "+234 704 395 5397". */
+const phone = z
+  .string()
+  .trim()
+  .min(1, "Enter a phone or WhatsApp number")
+  .refine((v) => isPossiblePhoneNumber(v), "Enter a valid phone number for the selected country code");
 const email = z.string().trim().email("Enter a valid email address");
 const optionalText = z.string().trim().max(2000).optional();
 /** Required tick box. Not optional: an unticked box is simply absent from the submission. */
@@ -13,7 +20,7 @@ const privacy = "Please confirm you agree to the privacy notice";
 export const enquirySchema = z.object({
   name: text("Enter your name"),
   email,
-  phone: text("Enter a phone or WhatsApp number"),
+  phone,
   topic: text("Choose a topic"),
   message: z.string().trim().min(1, "Enter a message").max(2000),
   consent: agree(privacy),
@@ -22,10 +29,10 @@ export const enquirySchema = z.object({
 export const professionalSchema = z.object({
   name: text("Enter your full name"),
   email,
-  phone: text("Enter a phone or WhatsApp number"),
+  phone,
   country: text("Enter your country"),
   programme: text("Choose a programme"),
-  ageGroup: text("Choose an age group"),
+  ageGroup: text("Choose your age range"),
   background: optionalText,
   consent: agree(privacy),
 });
@@ -34,7 +41,7 @@ export const guardianSchema = z.object({
   guardianName: text("Enter the parent or guardian name"),
   relationship: text("Enter your relationship to the child"),
   email,
-  phone: text("Enter a phone or WhatsApp number"),
+  phone,
   country: text("Enter your country"),
   childFirstName: text("Enter the child first name"),
   ageGroup: text("Choose an age group"),
@@ -57,7 +64,9 @@ const schemas: Record<FormName, z.ZodObject<z.ZodRawShape>> = {
   "cdmit-newsletter": newsletterSchema,
 };
 
-export type Prepared = { ok: true; payload: Record<string, string> } | { ok: false; errors: Record<string, string> };
+export type Prepared =
+  | { ok: true; payload: Record<string, string> }
+  | { ok: false; errors: Record<string, string>; order: string[] };
 
 /** Validates raw form values and returns the flat, spreadsheet-ready payload (checked boxes become "Yes"). */
 export function prepare(form: FormName, raw: Record<string, string>): Prepared {
@@ -69,7 +78,7 @@ export function prepare(form: FormName, raw: Record<string, string>): Prepared {
   if (!parsed.success) {
     const errors: Record<string, string> = {};
     for (const issue of parsed.error.issues) errors[String(issue.path[0] ?? "form")] ??= issue.message;
-    return { ok: false, errors };
+    return { ok: false, errors, order: Object.keys(schema.shape) };
   }
   const payload: Record<string, string> = {};
   for (const key of Object.keys(schema.shape)) {
