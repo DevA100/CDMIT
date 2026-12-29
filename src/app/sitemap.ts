@@ -5,7 +5,7 @@ import { professionalProgrammes, youngLearnerProgrammes } from "@/data/programme
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteUrl;
   const fixed = ["", "/professional", "/professional/programmes", "/young-learners", "/enrol", "/contact",
-    "/professional/enrol", "/young-learners/enrol"];
+    "/professional/enrol", "/young-learners/enrol", "/privacy"];
   return [
     ...fixed.map((p) => ({ url: `${base}${p}` })),
     ...professionalProgrammes.map((p) => ({ url: `${base}/professional/programmes/${p.slug}` })),

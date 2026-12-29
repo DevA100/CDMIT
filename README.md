@@ -7,17 +7,13 @@ Next.js 16 · React 19 · TypeScript · Tailwind v4
     npm run build      # production build (includes type check)
     npm run lint
 
-## Configuration (environment variables)
+## Forms and newsletter
+All four forms (professional application, general enquiry, children's registration, newsletter) submit to **Netlify Forms**
+and are forwarded to Make.com and Excel by webhook. Setup steps: `docs/FORMS_AND_NEWSLETTER_SETUP.md`.
 
-| Variable | Purpose |
-|---|---|
-| `NEXT_PUBLIC_SITE_URL` | Optional. Defaults to https://cdmit.com.ng. Set only for staging or preview deployments |
-| `RESEND_API_KEY` | Resend API key. Enables delivery of all form submissions by email |
-| `FORMS_TO_EMAIL` | Inbox that receives enquiries, applications and registrations |
-| `FORMS_FROM_EMAIL` | Verified sender address in Resend |
-
-Without the three form variables, forms show a message pointing visitors to the email address and WhatsApp number.
-Provider logic lives in `src/lib/forms/deliver.ts`.
+- Field list for Netlify detection: `public/__forms.html` (must match `src/lib/forms/schemas.ts`)
+- No environment variables are required. The Make.com webhook is configured inside Netlify, never in this code.
+- `NEXT_PUBLIC_SITE_URL` is optional and defaults to https://cdmit.com.ng.
 
 ## Where content lives
 - `src/data/site.ts` — legal name, company number, contact details, certificate / internship / delivery statements

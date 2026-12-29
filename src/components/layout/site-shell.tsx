@@ -1,4 +1,5 @@
 import { WhatsAppButton } from "@/components/brand/whatsapp-button";
+import { NewsletterPopup } from "@/components/newsletter/newsletter-popup";
 import { DivisionScope, type Division } from "./division-scope";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
@@ -10,6 +11,7 @@ export function SiteShell({ division, enrolHref, children }: { division: Divisio
       <main id="main" className="flex-1">{children}</main>
       <SiteFooter />
       <WhatsAppButton />
+      <NewsletterPopup />
     </DivisionScope>
   );
 }

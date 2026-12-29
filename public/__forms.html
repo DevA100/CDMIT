@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <title>CDMIT forms (Netlify detection skeleton)</title>
+</head>
+<body>
+  <!--
+    NOT A PAGE. Netlify reads this file at deploy time to register the forms below.
+    The website posts to this path from JavaScript. Every field name here must match the field
+    names used in src/lib/forms/schemas.ts. If you add a field to a form, add it here too.
+  -->
+
+  <form name="professional-application" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="professional-application">
+    <input name="bot-field">
+    <input name="submission_id">
+    <input name="name"><input name="email"><input name="phone"><input name="country">
+    <input name="ageGroup"><input name="programme"><textarea name="background"></textarea><input name="consent">
+  </form>
+
+  <form name="general-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="general-enquiry">
+    <input name="bot-field">
+    <input name="submission_id">
+    <input name="name"><input name="email"><input name="phone"><input name="topic">
+    <textarea name="message"></textarea><input name="consent">
+  </form>
+
+  <form name="children-registration" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="children-registration">
+    <input name="bot-field">
+    <input name="submission_id">
+    <input name="guardianName"><input name="relationship"><input name="email"><input name="phone">
+    <input name="country"><input name="childFirstName"><input name="ageGroup"><input name="programme">
+    <input name="isGuardian"><input name="consent">
+  </form>
+
+  <form name="cdmit-newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="cdmit-newsletter">
+    <input name="bot-field">
+    <input name="submission_id">
+    <input name="firstName"><input name="email"><input name="interests"><input name="marketingConsent">
+  </form>
+</body>
+</html>

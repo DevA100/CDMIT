@@ -1,0 +1,3 @@
+# Minimal Netlify settings. Netlify detects Next.js automatically.
+[build.environment]
+  NODE_VERSION = "22"

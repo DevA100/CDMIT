@@ -2,6 +2,7 @@ import Link from "next/link";
 import { LinkedInIcon, TikTokIcon, WhatsAppIcon } from "@/components/brand/icons";
 import { Logo } from "@/components/brand/logo";
 import { Container } from "@/components/layout/container";
+import { NewsletterForm } from "@/components/newsletter/newsletter-form";
 import { contact, site, whatsappUrl } from "@/data/site";
 
 const linkCls = "inline-flex items-center gap-2 hover:text-link";
@@ -9,7 +10,19 @@ const linkCls = "inline-flex items-center gap-2 hover:text-link";
 export function SiteFooter() {
   return (
     <footer className="border-t border-ink bg-paper-deep py-14">
-      <Container className="grid gap-12 md:grid-cols-12">
+      <Container>
+      <section aria-labelledby="footer-news" className="mb-14 grid gap-8 border-b border-line pb-14 md:grid-cols-12 md:gap-12">
+        <div className="md:col-span-5">
+          <p className="text-eyebrow text-ink-muted">Newsletter</p>
+          <h2 id="footer-news" className="text-h3 mt-3 uppercase">The Opportunity Drop by CDMIT</h2>
+          <p className="mt-3 text-ink-muted">
+            Stay informed about technology opportunities, career development, scholarships, learning programmes and
+            emerging technologies that could help you move forward.
+          </p>
+        </div>
+        <div className="md:col-span-7"><NewsletterForm variant="footer" /></div>
+      </section>
+      <div className="grid gap-12 md:grid-cols-12">
         <div className="md:col-span-5">
           <Logo className="w-44" />
           <p className="mt-8 text-sm text-ink-muted">{site.legalName}</p>
@@ -23,6 +36,7 @@ export function SiteFooter() {
             <li><Link className="hover:text-link" href="/young-learners">Young Learners</Link></li>
             <li><Link className="hover:text-link" href="/enrol">Enrol</Link></li>
             <li><Link className="hover:text-link" href="/contact">Contact</Link></li>
+            <li><Link className="hover:text-link" href="/privacy">Privacy Policy</Link></li>
           </ul>
         </nav>
         <div className="md:col-span-4">
@@ -47,6 +61,7 @@ export function SiteFooter() {
             </li>
           </ul>
         </div>
+      </div>
       </Container>
     </footer>
   );
