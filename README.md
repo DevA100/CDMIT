@@ -19,3 +19,10 @@ and are forwarded to Make.com and Excel by webhook. Setup steps: `docs/FORMS_AND
 - `src/data/site.ts` — legal name, company number, contact details, certificate / internship / delivery statements
 - `src/data/programmes.ts` — all programmes. Add `duration`, `tuition`, `level`, `projects`, `audience` per programme as they are confirmed; pages update automatically
 - `src/data/departments.ts` — the six programme categories
+
+## Updating an existing repository (avoid stale files)
+Copying a new version over an old repository does not delete files that were removed. To list leftovers:
+
+    comm -13 <(sort docs/expected-files.txt) <(git ls-files src public | sort)
+
+Delete anything it prints (for example `src/lib/forms/actions.ts` and `src/lib/forms/deliver.ts`, which were removed when forms moved to Netlify Forms).
