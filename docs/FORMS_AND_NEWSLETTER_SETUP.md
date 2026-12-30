@@ -58,10 +58,21 @@ Make's Excel module needs each spreadsheet saved in OneDrive or SharePoint, with
 `interests` is one text value with the chosen interests separated by commas. Ticked boxes arrive as `Yes`.
 
 **What the values look like**
-- `phone` always includes the country code, for example `+234 704 395 5397`. **Format the phone column in each Excel table as Text before data arrives**, otherwise Excel may treat the leading `+` as a formula.
+- `phone` always includes the country code, written like `(+234) 704 395 5397`. The brackets are deliberate: a value that starts with `+` is read by spreadsheets as a formula and shows `#ERROR!`.
 - `country` is the full English country name, for example `Nigeria`.
 - `ageGroup` is `18–24`, `25–34`, `35–44` or `45 and above` on the application form, and `Ages 7–10` or `Ages 11–15` on the children's registration form.
 - `programme` is the programme name, not a code.
+
+## 4b. Spreadsheet formula protection (important)
+Spreadsheets run any cell that starts with `=`, `+`, `-` or `@` as a formula. The website now protects against this:
+- Phone numbers are sent as `(+234) 704 395 5397`, so they never start with `+`.
+- Any other value that starts with `=`, `+`, `-` or `@` is sent with a leading apostrophe (`'`), which forces text.
+
+Someone could still post to Netlify directly and skip the website, so also set this in Make.com:
+- **Google Sheets** module: set **Value input option** to **Raw** (not "User entered"). This stops every value being treated as a formula.
+- **Excel 365** module: format every column of each table as **Text** before data arrives.
+
+If you already see `#ERROR!` in old rows: click the cell and the original number is in the formula bar. Set the column to Plain text and retype it, or copy it again from Netlify's Forms tab.
 
 ## 5. Duplicate protection
 - **On the website:** the submit button is disabled while sending, a second click or Enter key is ignored, and a retry after an error reuses the same `submission_id`.

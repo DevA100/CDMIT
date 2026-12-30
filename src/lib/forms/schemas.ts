@@ -64,6 +64,20 @@ const schemas: Record<FormName, z.ZodObject<z.ZodRawShape>> = {
   "cdmit-newsletter": newsletterSchema,
 };
 
+/**
+ * Spreadsheets treat a cell that starts with = + - @ as a formula. A phone number such as "+234 704..."
+ * therefore shows #ERROR!, and a malicious message such as "=HYPERLINK(...)" could run as a formula.
+ * Every value is made safe before it leaves the website.
+ */
+const FORMULA_START = /^[=+\-@\t\r]/;
+export const sheetSafe = (v: string) => (FORMULA_START.test(v) ? `'${v}` : v);
+
+/** "+234 704 395 5397" becomes "(+234) 704 395 5397": same information, but never starts with "+". */
+export const sheetPhone = (v: string) => {
+  const m = v.match(/^\+(\d{1,3})\s+(.+)$/);
+  return m ? `(+${m[1]}) ${m[2]}` : v;
+};
+
 export type Prepared =
   | { ok: true; payload: Record<string, string> }
   | { ok: false; errors: Record<string, string>; order: string[] };
@@ -83,7 +97,8 @@ export function prepare(form: FormName, raw: Record<string, string>): Prepared {
   const payload: Record<string, string> = {};
   for (const key of Object.keys(schema.shape)) {
     const v = (parsed.data as Record<string, unknown>)[key];
-    payload[key] = v === "on" ? "Yes" : typeof v === "string" ? v : "";
+    const text = v === "on" ? "Yes" : typeof v === "string" ? v : "";
+    payload[key] = sheetSafe(key === "phone" ? sheetPhone(text) : text);
   }
   return { ok: true, payload };
 }
